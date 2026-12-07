@@ -359,7 +359,7 @@ export async function fetchCalendar({ fresh = false } = {}) {
   } catch { /* fall through to LIFE_CMD */ }
 
   try {
-    const r = await fetch(`${process.env.LIFECMD_BASE_URL}/api/events`);
+    const r = await fetch(`${process.env.LIFECMD_BASE_URL}/api/events`, { headers: { 'x-service-token': process.env.LIFECMD_SERVICE_TOKEN } });
     if (r.ok) {
       const events = await r.json();
       calCache = { at: Date.now(), events, source: 'lifecmd' };
@@ -437,7 +437,7 @@ ${calBlock}`;
 export async function getUpcomingEvents({ days_ahead = 1 } = {}) {
   let r;
   try {
-    r = await fetch(`${process.env.LIFECMD_BASE_URL}/api/events`);
+    r = await fetch(`${process.env.LIFECMD_BASE_URL}/api/events`, { headers: { 'x-service-token': process.env.LIFECMD_SERVICE_TOKEN } });
   } catch (err) { return `Could not reach LIFE_CMD: ${err.message}`; }
   if (!r.ok) return `Could not reach LIFE_CMD (status ${r.status})`;
   const all = await r.json();

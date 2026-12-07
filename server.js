@@ -1569,7 +1569,7 @@ async function collectRawItems() {
 
   let events = [];
   try {
-    const r = await fetch(`${process.env.LIFECMD_BASE_URL}/api/events`);
+    const r = await fetch(`${process.env.LIFECMD_BASE_URL}/api/events`, { headers: { 'x-service-token': process.env.LIFECMD_SERVICE_TOKEN } });
     if (r.ok) {
       const all = await r.json();
       // ymd, not toISOString: in AEDT a UTC date reads as yesterday before 11am,
